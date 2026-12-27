@@ -1,0 +1,12 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o java_animations_starter.zip && bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JavaAnimations
+          path: dist/JavaAnimations.levipack
